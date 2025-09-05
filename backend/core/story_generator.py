@@ -1,3 +1,5 @@
+import os
+import json
 from sqlalchemy.orm import Session
 
 from langchain_openai import ChatOpenAI
@@ -16,7 +18,11 @@ class StoryGenerator:
 
     @classmethod
     def _get_llm(cls):
-        return ChatOpenAI(model="gpt-4o-mini")
+        return ChatOpenAI(
+            model="llama-3.1-8b-instant",
+            openai_api_key=os.getenv("GROQ_API_KEY"),
+            openai_api_base="https://api.groq.com/openai/v1" 
+        )
 
     @classmethod
     def generate_story(cls, db: Session, session_id: str, theme: str = "fantasy" ) -> Story:
@@ -39,7 +45,14 @@ class StoryGenerator:
         if hasattr(raw_response, "content"):
             response_text = raw_response.content
 
-        story_structure = story_parser.parse(response_text)
+        # Extract JSON from the response
+        try:
+            json_start = response_text.find('{')
+            json_end = response_text.rfind('}') + 1
+            json_str = response_text[json_start:json_end]
+            story_structure = StoryLLMResponse.model_validate(json.loads(json_str))
+        except Exception as e:
+            raise RuntimeError(f"Failed to parse StoryLLMResponse from completion: {e}\nRaw response: {response_text}")
         
         story_db = Story(title=story_structure.title, session_id=session_id)
         db.add(story_db)
