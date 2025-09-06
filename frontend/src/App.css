@@ -1,13 +1,13 @@
 :root {
-  --primary-color: #4a6fa5;
-  --secondary-color: #166d89;
-  --accent-color: #48cae4;
-  --text-color: #333;
-  --background-color: #f8f9fa;
-  --card-background: #ffffff;
+  --primary-color: #3b0686;
+  --secondary-color: #7f0f7d;
+  --accent-color: #0c7a66;
+  --text-color: #000000;
+  --background-color: #f9dff8;
+  --card-background: #fffafc;
   --success-color: #4caf50;
   --error-color: #f44336;
-  --border-radius: 8px;
+  --border-radius: 2rem;
   --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -18,7 +18,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Delius Swash Caps", cursive;
   line-height: 1.6;
   color: var(--text-color);
   background-color: var(--background-color);
@@ -36,17 +36,16 @@ header {
 }
 
 header h1 {
-  color: var(--primary-color);
+  font-family: "Asimovian", sans-serif;
+  /* font-family: "Playwrite AU SA", cursive; */
+  /* font-family: "Delius Swash Caps", cursive; */
   margin-bottom: 0.5rem;
 }
+header h3 {
+  font-family: "Delius Swash Caps", cursive;
 
-footer {
-  text-align: center;
-  margin-top: 3rem;
-  padding-top: 1rem;
-  color: #666;
-  border-top: 1px solid #eee;
 }
+
 
 button {
   cursor: pointer;
@@ -86,6 +85,8 @@ button:hover {
 }
 
 .input-group input {
+  color: black;
+  background-color: rgb(208, 187, 250);
   width: 100%;
   padding: 0.75rem;
   font-size: 1rem;
@@ -282,9 +283,10 @@ button:hover {
 }
 
 .option-btn {
-  text-align: left;
+  font-family: "Playwrite AU SA", cursive;
+  text-align: center;
   padding: 1rem;
-  background-color: #f0f7ff;
+  background-color: #e1daff;
   color: var(--text-color);
   border: 1px solid #d0e0f7;
   transition: all 0.3s;
@@ -326,6 +328,7 @@ button:hover {
 }
 
 .new-story-btn {
+  font-family: "Asimovian", sans-serif;
   background-color: var(--accent-color);
   padding: 0.75rem 1.5rem;
 }
@@ -340,8 +343,9 @@ button:hover {
 }
 
 .reset-btn {
-  background-color: #f0f0f0;
-  color: #666;
+  font-family: "Asimovian", sans-serif;
+  background-color: #9e0052;
+  color: #ffffff;
 }
 
 .reset-btn:hover {

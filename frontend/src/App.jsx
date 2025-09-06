@@ -8,7 +8,8 @@ function App() {
     <Router>
       <div className="app-container">
         <header>
-          <h1>Interactive Story Generator</h1>
+          <h1 className='main-title'>StoryForge AI</h1>
+          <h3>Interactive Story Generator</h3>
         </header>
         <main>
           <Routes>
