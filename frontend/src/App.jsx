@@ -2,9 +2,10 @@ import { useRef, useEffect } from "react";
 import * as THREE from "three";
 import FOG from "vanta/dist/vanta.fog.min";
 import "./App.css";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import StoryLoader from "./components/StoryLoader";
 import StoryGenerator from "./components/StoryGenerator.jsx";
+import StoriesList from "./components/StoriesList";
 
 function App() {
     const vantaRef = useRef(null);
@@ -41,9 +42,13 @@ function App() {
             <div
                 ref={vantaRef}
                 id="vanta-bg"
-                style={{ minHeight: "150vh", width: "100vw" }}
+                style={{ minHeight: "200vh", width: "100vw" }}
             >
                 <div className="app-container">
+                <div className="navbar-div">
+                    <Link to="/" className="nav-item">Home</Link>
+                    <Link to="/stories" className="nav-item">All Stories</Link>
+                </div>
                     <header>
                         <h1 className="main-title">StoryForge AI</h1>
                         <h3>Interactive Story Generator</h3>
@@ -54,6 +59,7 @@ function App() {
                                 path={"/story/:id"}
                                 element={<StoryLoader />}
                             />
+                            <Route path="/stories" element={<StoriesList />} />
                             <Route path={"/"} element={<StoryGenerator />} />
                         </Routes>
                     </main>

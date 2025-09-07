@@ -1,5 +1,5 @@
 import uuid
-from typing import Optional
+from typing import Optional, List
 from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, Cookie, Response, BackgroundTasks
 from sqlalchemy.orm import Session
@@ -124,3 +124,17 @@ def build_complete_story_tree(db: Session, story: Story) -> CompleteStoryRespons
     )
     
 
+
+
+@router.get("/all_stories", response_model=List[dict])
+def list_stories(db: Session = Depends(get_db)):
+    stories = db.query(Story).order_by(Story.created_at.desc()).all()
+    return [
+        {
+            "id": story.id,
+            "title": story.title,
+            "created_at": story.created_at,
+            "session_id": story.session_id,
+        }
+        for story in stories
+    ]

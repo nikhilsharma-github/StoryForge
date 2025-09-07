@@ -25,7 +25,7 @@ body {
 }
 
 .app-container {
-  max-width: 800px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -34,6 +34,20 @@ header {
   text-align: center;
   margin-bottom: 2rem;
 }
+
+.nav-item{
+  color: black;
+  text-decoration: none;
+  margin-left: 2rem;
+  padding: 1rem;
+}
+
+.nav-item:hover{
+  background-color: rgba(0, 0, 0, 0.496);
+  border-radius: 2rem;
+}
+
+
 
 header h1 {
   font-family: "Asimovian", sans-serif;
@@ -351,6 +365,13 @@ button:hover {
 .reset-btn:hover {
   background-color: #e0e0e0;
 }
+
+.play-story-btn {
+  text-decoration: none;
+  font-family: "Asimovian", sans-serif;
+}
+
+
 
 /* Error Message */
 .error-message {
