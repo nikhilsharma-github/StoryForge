@@ -87,7 +87,7 @@ const StoryGenerator = () => {
     };
     return (
         <>
-            <div className="story-generator">
+            <div className="story-generator story-list">
                 {error && (
                     <div className="error-message">
                         <p>{error}</p>

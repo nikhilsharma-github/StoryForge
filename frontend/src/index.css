@@ -1,3 +1,28 @@
+/* Works for most modern browsers */
+* {
+  scrollbar-width: thin;          /* Firefox */
+  scrollbar-color: #f9a0f3 #ffe4f3;     /* thumb | track */
+}
+
+/* Chrome, Edge, Safari */
+*::-webkit-scrollbar {
+  width: 6px;   /* scrollbar thickness */
+}
+
+*::-webkit-scrollbar-track {
+  background: #f6b9f5;   /* white background */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #524242;  /* scrollbar thumb color */
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #555; /* darker on hover */
+}
+
+
 :root {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.5;

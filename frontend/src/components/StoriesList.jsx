@@ -13,7 +13,7 @@ export default function StoriesList() {
     return (
         <div className="story-game">
             <h2 className="">All Magical Stories</h2>
-            <ul>
+            <ul className="story-list">
                 {stories.map((story) => (
                     <div className="my-4 p-2">
                         <div
